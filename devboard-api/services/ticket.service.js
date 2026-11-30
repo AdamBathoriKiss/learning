@@ -1,3 +1,4 @@
+import { TicketRepository } from "../repositories/ticket.repository.js";
 import { ticketList } from "../ticketList.js";
 
 const allowedKeys = [
@@ -33,6 +34,12 @@ const emptyStringChecker = (fieldList) => {
         });
     }
 };
+
+const getTicketList = () => {
+    TicketRepository.getAllTickets().then((res) => {
+        return res;
+    })
+}
 
 const createTicket = (body) => {
     let newTicket = {};
@@ -86,6 +93,7 @@ const editTicket = (id, body) => {
 };
 
 export const TicketService = {
+    getTicketList,
     createTicket,
     editTicket,
 };
