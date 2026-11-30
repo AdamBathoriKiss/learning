@@ -1,12 +1,13 @@
 import express from "express";
 import { TicketService } from "../services/ticket.service.js";
-import { ticketList } from "../ticketList.js";
-import { TicketRepository } from "../repositories/ticket.repository.js";
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-    const ticketList = await TicketRepository.getAllTickets();
-    return res.json(ticketList);
+      try {
+        res.status(201).json(TicketService.getTicketList());
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
 });
 
 router.post("/", (req, res) => {
