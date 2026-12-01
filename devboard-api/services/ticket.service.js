@@ -46,15 +46,14 @@ const createTicket = (body) => {
 		const allowedKey = allowedKeys.find((item) => item === key);
 		validateTicket(allowedKey, value);
 		if (allowedKey !== undefined && value !== undefined && value !== "") {
-			((newTicket.id = String(Date.now())),
-				(newTicket[key] = value),
-				(newTicket.updatedAt = new Date().toISOString()));
+			newTicket[key] = value;
 		}
 	}
 
-	ticketList.push(newTicket);
-
-	return newTicket;
+	TicketRepository.createTicket(newTicket).then((res) => {
+		return res;
+	});
+	return;
 };
 
 const editTicket = (id, body) => {
