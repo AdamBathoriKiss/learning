@@ -3,11 +3,13 @@ import { TicketService } from "../services/ticket.service.js";
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-      try {
-        res.status(201).json(TicketService.getTicketList());
-    } catch (error) {
-        res.status(400).json({ message: error.message });
+    const ticketList = await TicketService.getTicketList();
+
+    if(!ticketList){
+        return res.status(500).json({error: 'Ismeretlen eredetű hiba történt'})
     }
+
+    return res.json(ticketList)
 });
 
 router.post("/", (req, res) => {

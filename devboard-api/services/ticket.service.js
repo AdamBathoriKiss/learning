@@ -27,10 +27,9 @@ const emptyStringChecker = (fieldList) => {
 };
 
 const getTicketList = () => {
-	let ticketList = TicketRepository.getAllTickets()
-		.then((res) => {
-			return res;
-		})
+	let ticketList = TicketRepository.getAllTickets().then((res) => {
+		return res;
+	});
 	return ticketList;
 };
 
