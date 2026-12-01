@@ -50,10 +50,7 @@ const createTicket = (body) => {
 		}
 	}
 
-	TicketRepository.createTicket(newTicket).then((res) => {
-		return res;
-	});
-	return;
+	return TicketRepository.createTicket(newTicket);
 };
 
 const editTicket = (id, body) => {
