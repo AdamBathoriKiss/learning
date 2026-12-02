@@ -1,5 +1,6 @@
 import express from "express";
 import { TicketService } from "../services/ticket.service.js";
+import { TicketRepository } from "../repositories/ticket.repository.js";
 const router = express.Router();
 
 router.get("/", async (req, res) => {
@@ -20,10 +21,11 @@ router.post("/", async (req, res) => {
 	}
 });
 
-router.patch("/:id", (req, res) => {
+router.patch("/:id", async(req, res) => {
 	const id = req.params.id;
 	try {
-		res.status(201).json(TicketService.editTicket(id, req.body));
+		const modifiedTicket = TicketService.editTicket(id,req.body);
+		res.status(201).json(modifiedTicket);
 	} catch (error) {
 		res.status(400).json({ message: error.message });
 	}

@@ -54,10 +54,12 @@ const createTicket = (body) => {
 };
 
 const editTicket = (id, body) => {
-	const index = ticketList.findIndex((item) => item.id === id);
+	const index = TicketRepository.getTicketById(id).then((res) => {
+		return res;
+	}); //ticketList.findIndex((item) => item.id === id);
 	let modifiedTicket = {};
-
-	if (index === -1) {
+	console.log(index);
+	/*	if (index === -1) {
 		throw Error("A megadott id-val nem található ticket");
 	}
 
@@ -72,12 +74,12 @@ const editTicket = (id, body) => {
 		validateTicket(allowedKey, value);
 		if (allowedKey !== undefined && value !== undefined && value !== "") {
 			modifiedTicket[key] = value;
-			modifiedTicket.updatedAt = new Date().toISOString();
 		}
+		return TicketRepository.updateTicket(id, modifiedTicket);
 	}
 
 	const modifiedTicketList = Object.assign(ticketList[index], modifiedTicket);
-	return modifiedTicketList;
+	return modifiedTicketList; */
 };
 
 export const TicketService = {
