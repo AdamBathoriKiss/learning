@@ -34,8 +34,8 @@ const getTicketList = () => {
 };
 
 const getTicketbyId = (id) => {
-	if(id === undefined || id=== null || id === ""){
-		throw Error('Ezzel az id-val nem található ticket')
+	if (id === undefined || id === null || id === "") {
+		throw Error("Ezzel az id-val nem található ticket");
 	}
 	let ticketById = TicketRepository.getTicketById(id).then((res) => {
 		return res;
@@ -64,13 +64,7 @@ const createTicket = (body) => {
 };
 
 const editTicket = async (id, body) => {
-	const index = await TicketRepository.getTicketById(id).then((res) => {
-		return res;
-	}); //ticketList.findIndex((item) => item.id === id);
 	let modifiedTicket = {};
-	if (!Object.hasOwn(index, "id")) {
-		throw Error("A megadott id-val nem található ticket");
-	}
 
 	emptyStringChecker([
 		{ name: "title", value: body.title },
@@ -86,7 +80,9 @@ const editTicket = async (id, body) => {
 		}
 	}
 
-	return TicketRepository.updateTicket(id, modifiedTicket);
+	const updated = await TicketRepository.updateTicket(id, modifiedTicket);
+	if (!updated) throw Error("A megadott id-val nem található ticket");
+	return updated;
 };
 
 export const TicketService = {

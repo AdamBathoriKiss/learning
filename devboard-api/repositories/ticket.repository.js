@@ -36,7 +36,7 @@ const createTicket = async (ticket) => {
 			ticket.gitHubIssueNumber ?? null,
 		],
 	);
-	return toTicket(result.rows[0]);
+	return result.rows[0] ? toTicket(result.rows[0]) : null;
 };
 
 const updateTicket = async (id, ticket) => {
