@@ -33,16 +33,6 @@ const getTicketList = () => {
 	return ticketList;
 };
 
-const getTicketbyId = (id) => {
-	if (id === undefined || id === null || id === "") {
-		throw Error("Ezzel az id-val nem található ticket");
-	}
-	let ticketById = TicketRepository.getTicketById(id).then((res) => {
-		return res;
-	});
-	return ticketById;
-};
-
 const createTicket = (body) => {
 	let newTicket = {};
 
@@ -87,7 +77,6 @@ const editTicket = async (id, body) => {
 
 export const TicketService = {
 	getTicketList,
-	getTicketbyId,
 	createTicket,
 	editTicket,
 };

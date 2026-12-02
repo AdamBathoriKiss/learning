@@ -16,11 +16,6 @@ const getAllTickets = async () => {
 	return result.rows.map(toTicket);
 };
 
-const getTicketById = async (id) => {
-	const result = await pool.query("SELECT * FROM tickets WHERE id=$1 ORDER BY id",[id]);
-	return toTicket(result.rows[0]);
-};
-
 const createTicket = async (ticket) => {
 	const result = await pool.query(
 		`INSERT INTO tickets
@@ -66,7 +61,6 @@ const updateTicket = async (id, ticket) => {
 
 export const TicketRepository = {
 	getAllTickets,
-	getTicketById,
 	createTicket,
 	updateTicket
 };
