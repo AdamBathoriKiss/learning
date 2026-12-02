@@ -12,6 +12,16 @@ router.get("/", async (req, res) => {
 	}
 });
 
+router.get("/:id", async (req, res) => {
+	const id = req.params.id;
+	try {
+		const ticketList = await TicketService.getTicketbyId(id);
+		return res.json(ticketList);
+	} catch (error) {
+		return res.status(500).json({ message: "Szerverhiba történt" });
+	}
+});
+
 router.post("/", async (req, res) => {
 	try {
 		const newTicket = await TicketService.createTicket(req.body);
@@ -24,7 +34,7 @@ router.post("/", async (req, res) => {
 router.patch("/:id", async(req, res) => {
 	const id = req.params.id;
 	try {
-		const modifiedTicket = TicketService.editTicket(id,req.body);
+		const modifiedTicket = await TicketService.editTicket(id,req.body);
 		res.status(201).json(modifiedTicket);
 	} catch (error) {
 		res.status(400).json({ message: error.message });

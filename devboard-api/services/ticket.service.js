@@ -33,6 +33,16 @@ const getTicketList = () => {
 	return ticketList;
 };
 
+const getTicketbyId = (id) => {
+	if(id === undefined || id=== null || id === ""){
+		throw Error('Ezzel az id-val nem található ticket')
+	}
+	let ticketById = TicketRepository.getTicketById(id).then((res) => {
+		return res;
+	});
+	return ticketById;
+};
+
 const createTicket = (body) => {
 	let newTicket = {};
 
@@ -53,13 +63,12 @@ const createTicket = (body) => {
 	return TicketRepository.createTicket(newTicket);
 };
 
-const editTicket = (id, body) => {
-	const index = TicketRepository.getTicketById(id).then((res) => {
+const editTicket = async (id, body) => {
+	const index = await TicketRepository.getTicketById(id).then((res) => {
 		return res;
 	}); //ticketList.findIndex((item) => item.id === id);
 	let modifiedTicket = {};
-	console.log(index);
-	/*	if (index === -1) {
+	if (!Object.hasOwn(index, "id")) {
 		throw Error("A megadott id-val nem található ticket");
 	}
 
@@ -75,15 +84,14 @@ const editTicket = (id, body) => {
 		if (allowedKey !== undefined && value !== undefined && value !== "") {
 			modifiedTicket[key] = value;
 		}
-		return TicketRepository.updateTicket(id, modifiedTicket);
 	}
 
-	const modifiedTicketList = Object.assign(ticketList[index], modifiedTicket);
-	return modifiedTicketList; */
+	return TicketRepository.updateTicket(id, modifiedTicket);
 };
 
 export const TicketService = {
 	getTicketList,
+	getTicketbyId,
 	createTicket,
 	editTicket,
 };
