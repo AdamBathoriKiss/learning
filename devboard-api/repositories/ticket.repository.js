@@ -1,7 +1,7 @@
 import { pool } from "../db.js";
 
 const toTicket = (row) => ({
-	id: row.id,
+	id: String(row.id),
 	title: row.title,
 	description: row.description,
 	responsible: row.responsible,
