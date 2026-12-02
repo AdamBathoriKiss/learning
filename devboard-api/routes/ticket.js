@@ -7,7 +7,6 @@ router.get("/", async (req, res) => {
 		const ticketList = await TicketService.getTicketList();
 		return res.json(ticketList);
 	} catch (error) {
-		console.error(error);
 		return res.status(500).json({ message: "Szerverhiba történt" });
 	}
 });
@@ -15,7 +14,7 @@ router.get("/", async (req, res) => {
 router.post("/", async (req, res) => {
 	try {
 		const newTicket = await TicketService.createTicket(req.body);
-		return res.json(newTicket);
+		return res.status(201).json(newTicket);
 	} catch (error) {
 		res.status(400).json({ message: error.message });
 	}
