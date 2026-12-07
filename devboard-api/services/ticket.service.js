@@ -1,5 +1,4 @@
 import { TicketRepository } from "../repositories/ticket.repository.js";
-import { ticketList } from "../ticketList.js";
 
 const allowedKeys = ["title", "description", "responsible", "status", "priority", "gitHubIssueNumber"];
 const statuses = ["todo", "in_progress", "closed"];
