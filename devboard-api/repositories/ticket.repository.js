@@ -60,7 +60,7 @@ const updateTicket = async (id, ticket) => {
 };
 
 const deleteTicket = async (id) => {
-	const result = await pool.query(`DELETE * FROM tickets WHERE id=$1 RETURNING *`, [id]);
+	const result = await pool.query(`DELETE FROM tickets WHERE id=$1 RETURNING *`, [id]);
 	return result.rows[0] ? toTicket(result.rows[0]) : null;
 };
 
