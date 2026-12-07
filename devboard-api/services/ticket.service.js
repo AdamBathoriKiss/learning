@@ -74,8 +74,19 @@ const editTicket = async (id, body) => {
 	return updated;
 };
 
+const deleteTicket = (id) => {
+	const deletedTicket = TicketRepository.deleteTicket(id).then((res) => {
+		return res;
+	});
+
+	if (!deletedTicket) throw Error("A megadott id-val nem található ticket");
+
+	return deletedTicket;
+};
+
 export const TicketService = {
 	getTicketList,
 	createTicket,
 	editTicket,
+	deleteTicket
 };

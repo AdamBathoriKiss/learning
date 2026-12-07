@@ -59,8 +59,14 @@ const updateTicket = async (id, ticket) => {
 	return result.rows[0] ? toTicket(result.rows[0]) : null;
 };
 
+const deleteTicket = async (id) => {
+	const result = await pool.query(`DELETE * FROM tickets WHERE id=$1 RETURNING *`, [id]);
+	return result.rows[0] ? toTicket(result.rows[0]) : null;
+};
+
 export const TicketRepository = {
 	getAllTickets,
 	createTicket,
-	updateTicket
+	updateTicket,
+	deleteTicket,
 };
