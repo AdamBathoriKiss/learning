@@ -58,12 +58,13 @@ const updateTicket = async (id, ticket) => {
 		 SET title = $1,
 		     description = $2,
 		     responsible = $3,
+			 responsible_id = (SELECT id FROM users WHERE email = $3),
 		     status = COALESCE($4, status),
 		     priority = COALESCE($5, priority),
 		     github_issue_number = $6,
 		     updated_at = now()
 		 WHERE id = $7
-		 RETURNING *`,
+		 RETURNING id`,
 		[
 			ticket.title,
 			ticket.description,
@@ -74,7 +75,7 @@ const updateTicket = async (id, ticket) => {
 			id,
 		],
 	);
-	return result.rows[0] ? toTicket(result.rows[0]) : null;
+	return result.rows[0] ? getTicketById(result.rows[0].id) : null;
 };
 
 const deleteTicket = async (id) => {
