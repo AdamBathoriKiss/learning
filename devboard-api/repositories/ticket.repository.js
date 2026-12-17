@@ -23,12 +23,23 @@ const getAllTickets = async () => {
 	return result.rows.map(toTicket);
 };
 
+const getTicketById = async (id) => {
+	const result = await pool.query(
+		`SELECT t.*, u.name AS responsible_name
+		 FROM tickets AS t
+		 LEFT JOIN users AS u ON u.id = t.responsible_id
+		 WHERE t.id = $1`,
+		[id],
+	);
+	return result.rows[0] ? toTicket(result.rows[0]) : null;
+};
+
 const createTicket = async (ticket) => {
 	const result = await pool.query(
 		`INSERT INTO tickets
-            (title, description, responsible, status, priority, github_issue_number)
-         VALUES ($1, $2, $3, $4, $5, $6)
-         RETURNING *`,
+    	(title, description, responsible, responsible_id, status, priority, github_issue_number)
+		VALUES ($1, $2, $3, (SELECT id FROM users WHERE email = $3), $4, $5, $6)
+		RETURNING id`,
 		[
 			ticket.title,
 			ticket.description,
@@ -38,7 +49,7 @@ const createTicket = async (ticket) => {
 			ticket.gitHubIssueNumber ?? null,
 		],
 	);
-	return result.rows[0] ? toTicket(result.rows[0]) : null;
+	return getTicketById(result.rows[0].id);
 };
 
 const updateTicket = async (id, ticket) => {
@@ -73,6 +84,7 @@ const deleteTicket = async (id) => {
 
 export const TicketRepository = {
 	getAllTickets,
+	getTicketById,
 	createTicket,
 	updateTicket,
 	deleteTicket,
