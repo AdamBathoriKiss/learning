@@ -5,6 +5,8 @@ const toTicket = (row) => ({
 	title: row.title,
 	description: row.description,
 	responsible: row.responsible,
+	responsibleId: row.responsible_id,
+	responsibleName: row.responsible_name ?? null,
 	status: row.status,
 	priority: row.priority,
 	updatedAt: row.updated_at,
@@ -12,7 +14,12 @@ const toTicket = (row) => ({
 });
 
 const getAllTickets = async () => {
-	const result = await pool.query("SELECT * FROM tickets ORDER BY id");
+	const result = await pool.query(`
+		SELECT t.*, u.name AS responsible_name
+		FROM tickets AS t
+		LEFT JOIN users AS u ON u.id = t.responsible_id
+		ORDER BY t.id
+	`);
 	return result.rows.map(toTicket);
 };
 
